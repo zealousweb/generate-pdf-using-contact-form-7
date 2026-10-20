@@ -293,3 +293,5 @@ wp-content/plugins/generate-pdf-using-contact-form-7/inc/lib/mpdf/vendor/mpdf/mp
 If you have questions about this plugin, post in the [WordPress.org support forum](https://wordpress.org/support/plugin/generate-pdf-using-contact-form-7/) or email [support@zealousweb.com](mailto:support@zealousweb.com).
 
 Thank you for choosing a plugin developed by **[ZealousWeb](https://www.zealousweb.com)**.
+
+<!-- cache check 2026-10-20 -->
