@@ -174,10 +174,12 @@ if ( ! class_exists( 'Cf7_Pdf_Pdf_Builder' ) ) {
 				}
 
 				if ( false !== strpos( $key, 'acceptance' ) ) {
+					// CF7 posts '' for an unticked box, and since PHP 8 '' == 0 is false, so match '' explicitly.
+					// Reset per field so an earlier ticked box cannot carry "accepted" into this one.
+					$acceptance_value = null;
 					if ( 1 == $value ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
 						$acceptance_value = __( 'accepted', 'generate-pdf-using-contact-form-7' );
-					}
-					if ( 0 == $value ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
+					} elseif ( '' === $value || 0 == $value ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
 						$acceptance_value = __( 'not accepted', 'generate-pdf-using-contact-form-7' );
 					}
 					$value = isset( $acceptance_value ) ? $acceptance_value : $value;
